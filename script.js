@@ -30,11 +30,12 @@ async function onOpen(){await sleep(500);await say('Halo cantik.! 👋');await s
  await say('Jadi aku bikinin ini aja ya. semoga kamu suka');await say(tree(0),{cls:'st'});menu()}
 function menu(){const o=[];if(!done.l)o.push(['Hadiah apa?',letter]);if(!done.g)o.push(['Main game 🎁',game]);if(!done.t)o.push(['Nyalain lampu pohon ✨',lights]);o.length?chips(o):finale()}
 async function letter(){done.l=1;await say('Oke, ini ya…');
- await say(`<p>Cantikkk,</p>
-<p>Makasih ya udah bertahan sama aku sejauhhhh ini. Thank you for staying by my side all this time, dari Christmas tahun lalu sampai akhirnya kita bisa celebrate Christmas and New Year together again this year.</p>
-<p>Janji ya, stay healthy and happy terus sama aku, biar kita masih bisa celebrate Christmas berikutnya bareng-bareng. Semoga di Christmas tahun ini dan menyambut New Year yang baru, cantikku selalu dilimpahi rezeki, endless happiness, dan segala hal baik yang selama ini kamu harapkan.</p>
-<p>May life always be kind to you, and may we have many more Christmases to celebrate together.</p>
-<p>Merry Christmas, my pretty girl!<br>— Mahen</p>`,{cls:'hw',wait:900});
+ await say(`<p>Merry Christmas, sayangku, cintaku, cantikku, duniaku. ❤️🎄</p>
+<p>Semoga Natal tahun ini jadi salah satu momen yang menyenangkan buat kamu. Aku bersyukur banget bisa kenal dan punya kamu di hidup aku. Thank you for everything, buat semua hal kecil yang mungkin menurut kamu biasa aja, tapi sebenarnya berarti banyak buat aku.</p>
+<p>Semoga kamu selalu dikelilingi hal-hal baik, selalu punya alasan buat bahagia, dan semua keinginan kamu bisa tercapai satu per satu. I hope we can make a lot more memories together, melewati banyak hal bareng-bareng, dan merayakan lebih banyak Natal di tahun-tahun berikutnya, yaa.</p>
+<p>Maaf kalau selama ini aku masih sering bikin kamu kesel atau belum jadi yang terbaik buat kamu, but I'll always try to be better, mbul.</p>
+<p>Pokoknya, enjoy your Christmas, my baby. Bahagia terus ya sayang, karena kamu pantas dapetin banyak hal baik.</p>
+<p>I love you so much, mbul. ❤️</p>`,{cls:'hw',wait:900});
  await say('habis ini aku punya game dan juga nyalain lampu pohon natal');menu()}
 const IT=[['🎁',1],['🎁',1],['🔔',2],['⭐',3]];
 function play(){return new Promise(res=>{const d=el('b gm',`<div class="hd"><span>Tangkap hadiahnya!</span><span><b id="tl">20</b>s · <b id="sk">0</b> poin</span></div><div id="field"></div><button class="go">Mulai</button>`);M.append(d);down();
@@ -47,5 +48,5 @@ async function game(){done.g=1;await say('Siap? Ketuk hadiah yang jatuh, waktuny
 async function lights(){done.t=1;await say('Pohonnya masih gelap nih. Bantuin nyalain dong, coba pencetin bola-bolanya');
  await new Promise(res=>{const d=el('b st',tree(1));M.append(d);down();let n=0;d.querySelectorAll('.bulb').forEach(b=>b.onclick=ev=>{if(b.classList.contains('on'))return;b.classList.add('on');burst(ev.clientX,ev.clientY);if(++n==8)setTimeout(res,500)})});
  await say('Nyala semuaa ✨ cantik ya');menu()}
-async function finale(){await say('Udah kebuka semua ya…');await say('sekali lagi: Selamat Natal, Shayla ❤️');await say('makasih udah jadi anak baik. sampai ketemu tahun depan!');
- chips([['Makasih jugaa gantenggg! 🥰',async()=>{await say('hehe sama-sama cantikkk')}]])}
+async function finale(){await say('Udah kebuka semua ya…');await say('sekali lagi: Selamat Natal, mbul ❤️');await say('makasih udah jadi anak baik. sampai ketemu tahun depan!');
+ chips([['Makasih jugaa sayangg! 🥰',async()=>{await say('hehe sama-sama cantikkk')}]])}
